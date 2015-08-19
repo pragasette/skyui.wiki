@@ -1,4 +1,4 @@
-### Version 3
+### Version 4
 
 ## Overview
 
@@ -24,6 +24,7 @@
 * [OnOptionMenuOpen](#OnOptionMenuOpen), [OnOptionMenuAccept](#OnOptionMenuAccept)
 * [OnOptionColorOpen](#OnOptionColorOpen), [OnOptionColorAccept](#OnOptionColorAccept)
 * [OnOptionKeyMapChange](#OnOptionKeyMapChange)
+* [OnOptionInputOpen](#OnOptionInputOpen), [OnOptionInputAccept](#OnOptionInputAccept)
 
 ###### <a id="StateOptionEvents"></a>
 * [OnHighlightST](#OnHighlightST)
@@ -33,6 +34,7 @@
 * [OnMenuOpenST](#OnMenuOpenST), [OnMenuAcceptST](#OnMenuAcceptST)
 * [OnColorOpenST](#OnColorOpenST), [OnColorAcceptST](#OnColorAcceptST)
 * [OnKeyMapChangeST](#OnKeyMapChangeST)
+* [OnInputOpenST](#OnInputOpenST), [OnInputAcceptST](#OnInputAcceptST)
 
 #### Functions
 
@@ -50,13 +52,13 @@
 * [SetCursorPosition](#SetCursorPosition)
 * [SetCursorFillMode](#SetCursorFillMode)
 * [AddEmptyOption](#AddEmptyOption), [AddHeaderOption](#AddHeaderOption), [AddTextOption](#AddTextOption), [AddToggleOption](#AddToggleOption), [AddSliderOption](#AddSliderOption), [AddMenuOption](#AddMenuOption),
-[AddColorOption](#AddColorOption), [AddKeyMapOption](#AddKeyMapOption)
+[AddColorOption](#AddColorOption), [AddKeyMapOption](#AddKeyMapOption), [AddInputOption](#AddInputOption)
 * [LoadCustomContent](#LoadCustomContent), [UnloadCustomContent](#UnloadCustomContent)
 
 ###### <a id="SetterFunctions"></a>
 * [SetOptionFlags](#SetOptionFlags)
 * [SetTextOptionValue](#SetTextOptionValue), [SetToggleOptionValue](#SetToggleOptionValue), [SetSliderOptionValue](#SetSliderOptionValue),
-[SetMenuOptionValue](#SetMenuOptionValue), [SetColorOptionValue](#SetColorOptionValue), [SetKeyMapOptionValue](#SetKeyMapOptionValue)
+[SetMenuOptionValue](#SetMenuOptionValue), [SetColorOptionValue](#SetColorOptionValue), [SetKeyMapOptionValue](#SetKeyMapOptionValue), [SetInputOptionValue](#SetInputOptionValue)
 * [ShowMessage](#ShowMessage)
 * [ForcePageReset](#ForcePageReset)
 
@@ -69,11 +71,14 @@
 ###### <a id="ColorFunctions"></a>
 * [SetColorDialogStartColor](#SetColorDialogStartColor), [SetColorDialogDefaultColor](#SetColorDialogDefaultColor)
 
+###### <a id="InputDialogFunctions"></a>
+* [SetInputDialogStartText](#SetInputDialogStartText)
+
 ###### <a id="StateOptionFunctions"></a>
-* [AddTextOptionST](#AddTextOptionST), [AddToggleOptionST](#AddToggleOptionST), [AddSliderOptionST](#AddSliderOptionST), [AddMenuOptionST](#AddMenuOptionST), [AddColorOptionST](#AddColorOptionST), [AddKeyMapOptionST](#AddKeyMapOptionST)
+* [AddTextOptionST](#AddTextOptionST), [AddToggleOptionST](#AddToggleOptionST), [AddSliderOptionST](#AddSliderOptionST), [AddMenuOptionST](#AddMenuOptionST), [AddColorOptionST](#AddColorOptionST), [AddKeyMapOptionST](#AddKeyMapOptionST), [AddInputOptionST](#AddInputOptionST)
 * [SetOptionFlagsST](#SetOptionFlagsST)
 * [SetTextOptionValueST](#SetTextOptionValueST), [SetToggleOptionValueST](#SetToggleOptionValueST), [SetSliderOptionValueST](#SetSliderOptionValueST),
-[SetMenuOptionValueST](#SetMenuOptionValueST), [SetColorOptionValueST](#SetColorOptionValueST), [SetKeyMapOptionValueST](#SetKeyMapOptionValueST)
+[SetMenuOptionValueST](#SetMenuOptionValueST), [SetColorOptionValueST](#SetColorOptionValueST), [SetKeyMapOptionValueST](#SetKeyMapOptionValueST), [SetInputOptionValueST](#SetInputOptionValueST)
 
 ## Properties
 #### <a id="ModName"></a> `string ModName`
