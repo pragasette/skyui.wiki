@@ -273,7 +273,7 @@ Called when a color option has been selected.
 
 ***
 
-#### <a id="OnOptionInputAccept"></a> `OnOptionColorAccept(int option, string input)`
+#### <a id="OnOptionInputAccept"></a> `OnOptionInputAccept(int option, string input)`
 Called when a new input has been accepted.
 
 ##### Since version 4.
