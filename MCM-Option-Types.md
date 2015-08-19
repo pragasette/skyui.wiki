@@ -459,7 +459,7 @@ event OnPageReset(string page)
 endEvent
 
 
-event OnOptionColorOpen(int option)
+event OnOptionInputOpen(int option)
 	if (option == inputOID_I)
 		; Fill input box with current value
 		SetInputDialogStartText(myName)
@@ -467,7 +467,7 @@ event OnOptionColorOpen(int option)
 endEvent
 
 
-event OnOptionColorAccept(int option, string input)
+event OnOptionInputAccept(int option, string input)
 	if (option == inputOID_I)
 		myName= input
 		SetInputOptionValue(inputOID_I, myName)
