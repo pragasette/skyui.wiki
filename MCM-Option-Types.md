@@ -12,10 +12,11 @@ These are all available option types:
 * [Menu Option](#-menu-option)
 * [Color Option](#-color-option)
 * [Keymap Option](#-keymap-option)
+* [Input Option](#-input-option)
 
 Adding options works pretty much the same for all types in `OnPageReset`, same goes for `OnOptionHighlight` and `OnOptionDefault`. Where they differ is how option selection is handled.
 
-## <a id="Empty"></a> Empty Option
+## Empty Option
 Empty options are used to add empty space between other options. They cannot be interacted with, hence you don't have to save their OID.
 
 #### Functions:
@@ -30,7 +31,7 @@ event OnPageReset(string a_page)
 endEvent
 ```
 
-## <a id="Header"></a> Header Option
+## Header Option
 A header option shows a decorated title text. It can be used to group several options together under a common category. Header options cannot be interacted with, so you normally don't have to save the OID.
 
 #### Functions:
@@ -46,7 +47,7 @@ event OnPageReset(string page)
 endEvent
 ```
 
-## <a id="Text"></a> Text Option
+## Text Option
 A text option displays a generic text/value pair. What you do with it, is up to you. Examples could be a text-based "On/Off" toggle or an uni-directional option stepper. You could also set up a text option for an "Uninstall" button.
 
 #### Functions:
@@ -92,7 +93,7 @@ event OnOptionSelect(int option)
 endEvent
 ```
 
-## <a id="Toggle"></a> Toggle Option
+## Toggle Option
 A toggle option displays a text label and a check box. There's not much more to say about this one.
 
 #### Functions:
@@ -138,7 +139,7 @@ event OnOptionSelect(int option)
 endEvent
 ```
 
-## <a id="Slider"></a> Slider Option
+## Slider Option
 Unlike the previous option types, slider options are dialog-based. This means selecting the option won't immediately result in a selection event, but instead a dialog is opened and a `OnOptionSliderOpen` event is generated.
 
 In `OnOptionSliderOpen` you have to set up the parameters for the dialog.
@@ -224,7 +225,7 @@ event OnOptionSliderAccept(int option, float value)
 endEvent
 ```
 
-## <a id="Menu"></a> Menu Option
+## Menu Option
 A menu option is a dialog-based type as well. Selecting it will show a sub-menu with up to 128 entries. The entries are passed as a string array in `OnOptionMenuOpen`.
 
 After the sub-menu dialog is closed, the selected menu index is passed to `OnOptionMenuAccept`.
@@ -304,7 +305,7 @@ event OnOptionMenuAccept(int option, int index)
 endEvent
 ```
 
-## <a id="Color"></a> Color Option
+## Color Option
 A color option shows a color swatch dialog when selected. We handpicked the best colors in the world for you to choose from. Colors are passed as 0xRRGGBB hexadecimal numbers. So 0xFF0000 is red, 0xFFFFFF is white, 0x000000 is black etc.
 
 You have to set up the dialog parameters in `OnOptionColorOpen`, the selected color is received in `OnOptionColorAccept`.
@@ -366,7 +367,7 @@ event OnOptionColorAccept(int option, int color)
 endEvent
 ```
 
-## <a id="Keymap"></a> Keymap Option
+## Keymap Option
 A keymap option prompts the user to press a key have the option has been selected. It is not dialog-based, but the result generates a special event `OnOptionKeyMapChange` which is passed the pressed key.
 
 It's up to you to accept or discard the pressed key. This includes reacting to potential conflicts by checking `conflictControl` and `conflictName`. See the [Advanced Features](MCM-Advanced-Features) guide for more details on this topic.
@@ -409,6 +410,67 @@ event OnOptionKeyMapChange(int option, int keyCode, string conflictControl, stri
 	if (option == keyOID_K)
 		myKey = keyCode
 		SetKeyMapOptionValue(keyOID_K, myKey)
+	endIf
+endEvent
+```
+
+## Input Option
+An input option shows a text input dialog when selected, which allows the user to enter a text string with the keyboard. 
+
+By default, the dialog starts with an empty input box. This can be changed by setting a start parameter in `OnOptionInputOpen`. The input can be processed in `OnOptionInputAccept`.
+
+#### Functions:
+```
+; Add
+int function AddInputOption(string text, string initialValue)
+
+; Change
+function SetColorOptionValue(int option, string newValue)
+
+; Dialog setup
+function SetInputDialogStartText(string value)
+```
+
+#### Events:
+```
+; Dialog open
+event OnOptionInputOpen(int option)
+
+; Dialog accept
+event OnOptionInputAccept(int option, string input)
+
+; Highlight
+event OnOptionHighlight(int option)
+
+; Default
+event OnOptionDefault(int option)
+```
+
+#### Example:
+```
+; OID
+int inputOID_I ; _I for input
+
+string myName = "Drago Nborn"
+
+
+event OnPageReset(string page)
+	inputOID_I = AddInputOption("Character Name", myName)
+endEvent
+
+
+event OnOptionColorOpen(int option)
+	if (option == inputOID_I)
+		; Fill input box with current value
+		SetInputDialogStartText(myName)
+	endIf
+endEvent
+
+
+event OnOptionColorAccept(int option, string input)
+	if (option == inputOID_I)
+		myName= input
+		SetInputOptionValue(inputOID_I, myName)
 	endIf
 endEvent
 ```
