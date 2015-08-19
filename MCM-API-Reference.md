@@ -367,7 +367,7 @@ Called when a text input state option has been selected.
 #### <a id="OnInputAcceptST"></a> `OnInputAcceptST(string input)`
 Called when a new text input has been accepted for this state option.
 
-##### Since version 2.
+##### Since version 4.
 
 
 ## Functions
