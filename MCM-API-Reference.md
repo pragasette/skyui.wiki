@@ -229,7 +229,7 @@ Called when a color option has been selected.
 * option - The option ID.
 
 ##### Usage:
-[Set the color swatch parameter](#ColorFunctions) for the selected option.
+[Set the color swatch parameters](#ColorFunctions) for the selected option.
 
 ***
 
@@ -260,73 +260,114 @@ It's up to you to react to any conflicts by checking `conflictControl` and `conf
 
 ***
 
+#### <a id="OnOptionInputOpen"></a> `OnOptionInputOpen(int option)`
+Called when a color option has been selected.
+
+##### Since version 4.
+
+##### Parameters:
+* option - The option ID.
+
+##### Usage:
+[Set the input dialog parameters](#InputFunctions) for the selected option.
+
+***
+
+#### <a id="OnOptionInputAccept"></a> `OnOptionColorAccept(int option, string input)`
+Called when a new input has been accepted.
+
+##### Since version 4.
+
+##### Parameters:
+* option - The option ID.
+* input - The accepted input.
+
+##### Usage:
+Modify the internal state of the selected option, then use [the option setters](#SetterFunctions) to apply the changes to the active page.
+
+***
+
 #### <a id="OnHighlightST"></a> `OnHighlightST()`
 Called when highlighting a state option.
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
 #### <a id="OnDefaultST"></a> `OnDefaultST()`
 Called when resetting a state option to its default value.
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
 #### <a id="OnSelectST"></a> `OnSelectST()`
 Called when a non-interactive state option has been selected.
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
 #### <a id="OnSliderOpenST"></a> `OnSliderOpenST()`
 Called when a slider state option has been selected.
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
-#### <a id="OnSliderAcceptST"></a> `OnSliderAcceptST()`
+#### <a id="OnSliderAcceptST"></a> `OnSliderAcceptST(float value)`
 Called when a new slider state value has been accepted.
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
 #### <a id="OnMenuOpenST"></a> `OnMenuOpenST()`
 Called when a menu state option has been selected.
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
-#### <a id="OnMenuAcceptST"></a> `OnMenuAcceptST()`
+#### <a id="OnMenuAcceptST"></a> `OnMenuAcceptST(int index)`
 Called when a menu entry has been accepted for this state option.
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
 #### <a id="OnColorOpenST"></a> `OnColorOpenST()`
 Called when a color state option has been selected.
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
-#### <a id="OnColorAcceptST"></a> `OnColorAcceptST()`
+#### <a id="OnColorAcceptST"></a> `OnColorAcceptST(int color)`
 Called when a new color has been accepted for this state option.
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
-#### <a id="OnKeyMapChangeST"></a> `OnKeyMapChangeST()`
+#### <a id="OnKeyMapChangeST"></a> `OnKeyMapChangeST(int keyCode, string conflictControl, string conflictName)`
 Called when a key has been remapped for this state option.
 
-##### Since version 2.0.
+##### Since version 2.
+
+***
+
+#### <a id="OnInputOpenST"></a> `OnInputOpenST()`
+Called when a text input state option has been selected.
+
+##### Since version 4.
+
+***
+
+#### <a id="OnInputAcceptST"></a> `OnInputAcceptST(string input)`
+Called when a new text input has been accepted for this state option.
+
+##### Since version 2.
 
 
 ## Functions
@@ -789,7 +830,7 @@ Adds a generic text/value state option.
 ##### Context:
 [OnPageReset](#OnPageReset)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -805,7 +846,7 @@ Adds a check box state option that can be toggled on and off.
 ##### Context:
 [OnPageReset](#OnPageReset)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -824,7 +865,7 @@ Additional slider parameters are set in [OnOptionSliderOpen](#OnOptionSliderOpen
 ##### Context:
 [OnPageReset](#OnPageReset)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -842,7 +883,7 @@ The menu parameters are set in [OnOptionMenuOpen](#OnOptionMenuOpen) when the di
 ##### Context:
 [OnPageReset](#OnPageReset)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -860,7 +901,7 @@ The color swatch parameters are set in [OnOptionColorOpen](#OnOptionColorOpen) w
 ##### Context:
 [OnPageReset](#OnPageReset)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -876,7 +917,7 @@ Adds a key mapping state option.
 ##### Context:
 [OnPageReset](#OnPageReset)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -903,7 +944,7 @@ Sets the option flags of a state option.
 ##### Context:
 [OnSelectST](#OnSelectST), [OnDefaultST](#OnDefaultST)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -917,7 +958,7 @@ Sets the option flags of a state option.
 ##### Context:
 [OnSelectST](#OnSelectST), [OnDefaultST](#OnDefaultST)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -932,7 +973,7 @@ Sets the option flags of a state option.
 ##### Context:
 [OnSliderAcceptST](#OnSliderAcceptST), [OnDefaultST](#OnDefaultST)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -946,7 +987,7 @@ Sets the option flags of a state option.
 ##### Context:
 [OnMenuAcceptST](#OnMenuAcceptST), [OnDefaultST](#OnDefaultST)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -960,7 +1001,7 @@ Sets the option flags of a state option.
 ##### Context:
 [OnColorAcceptST](#OnColorAcceptST), [OnDefaultST](#OnDefaultST)
 
-##### Since version 2.0.
+##### Since version 2.
 
 ***
 
@@ -974,4 +1015,4 @@ Sets the option flags of a state option.
 ##### Context:
 [OnKeyMapChangeST](#OnKeyMapChangeST), [OnDefaultST](#OnDefaultST)
 
-##### Since version 2.0.
+##### Since version 2.
