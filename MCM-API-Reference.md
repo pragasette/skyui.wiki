@@ -580,6 +580,24 @@ The option ID.
 
 ***
 
+#### <a id="AddInputOption"></a> `int AddInputOption(string text, string value, int flags = 0)`
+Adds an option that opens a text input dialog when selected.  
+
+##### Parameters:
+* text - The option text.  
+* value - The initial input value.
+* flags (optional) - See [SetOptionFlags](#SetOptionFlags).
+
+The text input parameters are set in [OnOptionInputOpen](#OnOptionInputOpen) when the dialog is opened.
+
+##### Return value:
+The option ID.
+
+##### Context:
+[OnPageReset](#OnPageReset)
+
+***
+
 #### <a id="LoadCustomContent"></a> `LoadCustomContent(string source, float x = 0.0, float y = 0.0)`
 Loads an external file.  
 Once custom content has been loaded, it's shown in the option panel and the option list is hidden.  
@@ -674,6 +692,20 @@ Has to be called manually after [LoadCustomContent](#LoadCustomContent) was used
 
 ##### Context:
 [OnOptionKeyMapChange](#OnOptionKeyMapChange), [OnOptionDefault](#OnOptionDefault)
+
+***
+
+#### <a id="SetInputOptionValue"></a> `SetColorOptionValue(int option, string value, bool noUpdate = false)`
+
+##### Parameters:
+* option - The option ID.
+* input - The new input text.
+* noUpdate (optional) - If true, the option display is not immediately updated, so several setter calls can be grouped together.
+
+##### Context:
+[OnOptionInputAccept](#OnOptionColorAccept), [OnOptionDefault](#OnOptionDefault)
+
+##### Since version 4.
 
 ***
 
@@ -788,6 +820,18 @@ Accepted flags are
 
 ##### Context:
 [OnOptionColorOpen](#OnOptionColorOpen)
+
+***
+
+#### <a id="SetInputDialogStartText"></a> `SetInputDialogStartText(string value)`
+
+##### Parameters:
+* value - The intially displayed (and fully selected) text.
+
+##### Context:
+[OnOptionInputOpen](#OnOptionInputOpen)
+
+##### Since version 4.
 
 ***
 
@@ -921,6 +965,22 @@ Adds a key mapping state option.
 
 ***
 
+#### <a id="AddInputOptionST"></a> `AddInputOptionST(string stateName, string text, string value, int flags = 0)`
+Adds a state option that opens a text input dialog when selected.  
+
+##### Parameters:
+* stateName - The state option name.
+* text - The option text.  
+* value - The initial value.
+* flags (optional) - See [SetOptionFlags](#SetOptionFlags).
+
+##### Context:
+[OnPageReset](#OnPageReset)
+
+##### Since version 4.
+
+***
+
 #### <a id="SetOptionFlagsST"></a> `SetOptionFlagsST(int flags, bool noUpdate = false, string stateName = "")`
 Sets the option flags of a state option.
 
@@ -1016,3 +1076,17 @@ Sets the option flags of a state option.
 [OnKeyMapChangeST](#OnKeyMapChangeST), [OnDefaultST](#OnDefaultST)
 
 ##### Since version 2.
+
+***
+
+#### <a id="SetInputOptionValueST"></a> `SetInputOptionValueST(string input, bool noUpdate = false, string stateName = "")`
+
+##### Parameters:
+* input - The new input.
+* noUpdate (optional) - If true, the option display is not immediately updated, so several setter calls can be grouped together.
+* stateName (optional) - Name of the state option. Default is the current state option.
+
+##### Context:
+[OnInputAcceptST](#OnInputAcceptST), [OnDefaultST](#OnDefaultST)
+
+##### Since version 4.
