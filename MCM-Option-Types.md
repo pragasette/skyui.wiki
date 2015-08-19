@@ -4,14 +4,14 @@ This guide introduces all available option types and explains how to use them.
 It's assumed that you read [MCM Quickstart](MCM-Quickstart) and understood the basic concepts behind creating a custom config menu. If not, you should do that before continuing here.
 
 These are all available option types:
-* [Empty Option](#Empty)
-* [Header Option](#Header)
-* [Text Option](#Text)
-* [Toggle Option](#Toggle)
-* [Slider Option](#Slider)
-* [Menu Option](#Menu)
-* [Color Option](#Color)
-* [Keymap Option](#Keymap)
+* [Empty Option](#-empty-option)
+* [Header Option](#-header-option)
+* [Text Option](#-text-option)
+* [Toggle Option](#-toggle-option)
+* [Slider Option](#-slider-option)
+* [Menu Option](#-menu-option)
+* [Color Option](#-color-option)
+* [Keymap Option](#-keymap-option)
 
 Adding options works pretty much the same for all types in `OnPageReset`, same goes for `OnOptionHighlight` and `OnOptionDefault`. Where they differ is how option selection is handled.
 
